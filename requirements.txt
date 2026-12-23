@@ -1,0 +1,12 @@
+bpy
+ipython
+matplotlib
+opencv-python
+pandas
+pillow
+pyyaml
+requests
+selenium
+torch
+ultralytics
+webdriver-manager
