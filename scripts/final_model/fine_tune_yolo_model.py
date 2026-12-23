@@ -7,7 +7,7 @@ import pandas as pd
 import json
 
 # change where the model/model data is saved 
-version = '1.3'
+version = '2.0'
 
 # Check for GPU and use it if available for faster training
 device = 'cuda' if torch.cuda.is_available() else 'cpu'

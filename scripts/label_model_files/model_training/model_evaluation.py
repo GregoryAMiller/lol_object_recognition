@@ -6,7 +6,7 @@ import shutil
 
 # from ultralyticsplus import render_result
 # Load the trained model
-version = '1.0'
+version = '2.0'
 model_dir = Path.cwd().parent.parent.parent / f'models/data_labeling_model/version{version[0]}/version{version}/runs/detect/train/weights/best.pt'
 
 model = YOLO(model_dir)  # Path to the trained weights

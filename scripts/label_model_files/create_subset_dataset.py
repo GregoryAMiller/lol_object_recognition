@@ -4,8 +4,8 @@ from pathlib import Path
 import zipfile
 
 def copy_images_to_directory(base_dir, current_dir, num_images=50):
-    version = '1.0'
-    images_path = base_dir / 'data/stage1' / f'version{version}' / 'images'
+    version = '2.0'
+    images_path = base_dir / 'data/stage1' / f'version{version[0]}' / f'version{version}' / 'images'
 
     # Dictionary to hold images paths categorized by skin directories
     skin_images = {}

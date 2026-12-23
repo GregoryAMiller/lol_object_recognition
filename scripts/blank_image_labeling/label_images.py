@@ -5,12 +5,12 @@ def main():
     conf = .2
     base_dir = Path.cwd().parent.parent
 
-    data_version = '1.0'
+    data_version = '2.0'
     images_dir = base_dir / 'data/stage1' / f'version{data_version[0]}' / f'version{data_version}' / 'images'
     labels_dir = base_dir / 'data/stage1' / f'version{data_version[0]}' / f'version{data_version}' / 'labels'
     testing_dir = Path.cwd() / 'results'
 
-    model_version = '1.1'
+    model_version = '2.0'
     model_dir = base_dir / 'models/data_labeling_model' / f'version{model_version[0]}' / f'version{model_version}' / 'runs/detect/train/weights/best.pt'
 
     # glb_dir = base_dir / 'data/3d_glb_files'

@@ -191,8 +191,8 @@ def main():
     max_images_per_skin = 200  # The desired number of placements for each skin
     champions_count = defaultdict(lambda: defaultdict(int))  # Tracks placements for each skin
 
-    stage1_version = '1.0'
-    final_data_version = '1.0'
+    stage1_version = '2.0'
+    final_data_version = '2.0'
 
     base_dir = Path.cwd().parent.parent.parent
     map_assets_path = base_dir / 'data/league_map_images'
@@ -210,46 +210,45 @@ def main():
         print("No map assets found.")
         return
 
-    # Load champion skin images and initialize tracking for placements
-    champion_skin_groups = {}
+    champion_skin_images = []
     for img_path in champion_images_path.glob('**/*.png'):
-        parts = img_path.parts
-        champion_name, skin_name = parts[-3], parts[-2]
-        champion_skin_groups.setdefault(champion_name, {}).setdefault(skin_name, []).append(img_path)
+        champion_name, skin_name = img_path.parts[-3], img_path.parts[-2]
+        champion_skin_images.append((champion_name, skin_name, img_path))
 
-    # Flatten the list of all skins to manage their placements directly
-    all_skins = [(champ, skin, img) for champ, skins in champion_skin_groups.items() for skin, imgs in skins.items() for img in imgs]
+    skin_placement_counts = defaultdict(int)
 
-    # Initialize a counter for each skin image
-    skin_usage_counts = defaultdict(int)
-
-    # Main loop to place each skin max_images_per_skin times
     image_counter = 1
-    while any(count < max_images_per_skin for count in skin_usage_counts.values()):
-        for champ, skin, img_path in all_skins:
-            # Check if this skin needs more placements
-            if skin_usage_counts[(champ, skin, str(img_path))] >= max_images_per_skin:
-                continue
+    while True:
+        eligible_skins = [(champ, skin, img) for champ, skin, img in champion_skin_images if skin_placement_counts[(champ, skin)] < max_images_per_skin]
 
-            map_asset_path = random.choice(all_map_assets)
-            selected_images = [img_path]
-            label_path = labels_dir / img_path.relative_to(champion_images_path).with_suffix('.txt')
-            labels_paths = [label_path] if label_path.exists() else []
+        if not eligible_skins:
+            break  # All skins have reached max placements
 
-            if labels_paths:
-                place_images_on_map_adjusted_bbox(selected_images, map_asset_path, labels_paths, output_dir, output_labels_dir, image_counter, champions_count)
-                image_counter += 1
+        # Adjusted logic to ensure only one of each skin is selected
+        unique_eligible_skins = list(set((champ, skin) for champ, skin, img in eligible_skins))
+        num_skins_to_place = random.randint(1, min(10, len(unique_eligible_skins)))
 
-                # Update usage count for this skin
-                skin_usage_counts[(champ, skin, str(img_path))] += 1
+        # Randomly select unique skins ensuring one of each skin type
+        selected_unique_skins = random.sample(unique_eligible_skins, num_skins_to_place)
+        selected_skins = []
+        for champ, skin in selected_unique_skins:
+            # For each unique skin, select an eligible image
+            images = [img for c, s, img in eligible_skins if c == champ and s == skin]
+            selected_image = random.choice(images)  # Choose a random image for this skin
+            selected_skins.append((champ, skin, selected_image))
 
-                # Break if all skins have reached the max_images_per_skin limit
-                if all(count >= max_images_per_skin for count in skin_usage_counts.values()):
-                    break
+        selected_images = [img for _, _, img in selected_skins]
+        labels_paths = [labels_dir / img.relative_to(champion_images_path).with_suffix('.txt') for img in selected_images if (labels_dir / img.relative_to(champion_images_path).with_suffix('.txt')).exists()]
+        map_asset_path = random.choice(all_map_assets)
+        if labels_paths:
+            place_images_on_map_adjusted_bbox(selected_images, map_asset_path, labels_paths, output_dir, output_labels_dir, image_counter, champions_count)
+            image_counter += 1
+            
+            for champ, skin, _ in selected_skins:
+                skin_placement_counts[(champ, skin)] += 1
 
-    # Write summary information
     with open(summary_path, 'w') as f:
-        for (champion, skin, _), count in skin_usage_counts.items():
+        for (champion, skin), count in skin_placement_counts.items():
             f.write(f"{champion} - {skin}: {count}\n")
 
 if __name__ == "__main__":

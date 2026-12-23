@@ -11,7 +11,7 @@ def main():
     models_directory = base_directory / 'data/3d_glb_files'
     # print(f"Models Directory: {models_directory}")
 
-    version = '1.0'
+    version = '2.0'
     output_dir = base_directory / 'data/stage1' / f'version{version[0]}' / f'version{version}' / 'images'
     # print(f"output_dir: {output_dir}")
     
@@ -21,9 +21,9 @@ def main():
     # Set a limit for the number of Tracks to process
     # track_limit = None # set to a integer to limit the number of tracks processed ex. track_limit = 10
     # List of champions to process, leave empty to process all champions
-    champions_to_process = ['Ahri']  # Add champion names like 'Ahri', 'Aatrox', etc.
-    skins_to_process = ['Academy Ahri']  # Add skin names to process, leave empty to process all skins for the specified champions
-    max_images = None # set to number or none for auto interval
+    champions_to_process = []  # Add champion names like 'Ahri', 'Aatrox', etc.
+    skins_to_process = []  # Add skin names to process, leave empty to process all skins for the specified champions
+    max_images = 500 # set to number or none for auto interval
 
     # Loop through each champion directory in the models directory
     for champion_dir in models_directory.iterdir():

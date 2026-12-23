@@ -58,11 +58,11 @@ def main():
     base_dir = Path.cwd().parent.parent
 
     conf = .4
-    data_version = '1.0'
-    model_version = '1.3'
+    data_version = '2.0'
+    model_version = '2.0'
 
     testing_dir = Path.cwd() / 'results'
-    model_dir = base_dir / 'models/data_labeling_model' / f'version{model_version[0]}' / f'version{model_version}' / 'runs/detect/train/weights/best.pt'
+    model_dir = base_dir / 'models/champion_detection_model' / f'version{model_version[0]}' / f'version{model_version}' / 'runs/detect/train/weights/best.pt'
     # images_dir = base_dir / 'data/synthetic' / f'version{data_version[0]}' / f'version{data_version}' / 'images'
 
     images_dir = Path.cwd() / 'data/test' / 'images'

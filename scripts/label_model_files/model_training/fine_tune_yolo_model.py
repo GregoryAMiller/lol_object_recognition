@@ -7,7 +7,7 @@ import pandas as pd
 import json
 
 # change where the model is saved 
-version = '1.4'
+version = '2.0'
 
 # Check for GPU and use it if available for faster training
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
@@ -37,9 +37,9 @@ print('Loaded Model....')
 # Define the base directory
 base_directory = Path.cwd()
 # Start the training process and measure time
-epochs = 60
+epochs = 20
 patience = 0
-batch= 16
+batch= 32
 lr0=0.0001
 lrf=0.0001
 weight_decay=0.0005

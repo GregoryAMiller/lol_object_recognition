@@ -36,7 +36,7 @@ def main():
     base_output_path = Path.cwd() / 'data' 
     base_output_path.mkdir(parents=True, exist_ok=True)
     # Paths to the image and label folders
-    data_version = '1.0'
+    data_version = '2.0'
     image_dir = Path.cwd().parent.parent / 'data/synthetic' / f'version{data_version[0]}' / f'version{data_version}' / 'images'
     label_dir = Path.cwd().parent.parent / 'data/synthetic' / f'version{data_version[0]}' / f'version{data_version}' / 'labels'
 
